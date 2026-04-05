@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FactsScan | Food Safety Assistant</title>
+    <!-- Bootstrap and Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Onboarding Screen -->
+        <div id="onboarding-screen" class="onboarding-screen">
+            <div class="hero-bg">
+                <img src="" alt="Hero Image" class="hero-img fade-in">
+            </div>
+            <div class="content-box">
+                <div class="pagination-dots">
+                    <div class="dot active"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <h1 class="onboarding-title">Welcome to <span>FactsScan</span></h1>
+                <p class="onboarding-text">Ensure the safety of your food by simply scanning the barcode.</p>
+                <div class="onboarding-nav">
+                    <button id="back-btn" class="nav-btn back-btn" onclick="prevStep()">
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+                    <button id="next-btn" class="nav-btn" onclick="nextStep()">
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Screen (Mobile) -->
+        <div id="login-screen" class="login-screen">
+            <div style="font-size: 80px; margin: 40px 0;">📱</div>
+            <h1 class="onboarding-title mt-4">Let's Get <span>Started!</span></h1>
+            <p class="text-muted text-center mb-4">Enter your mobile number to begin.</p>
+            <div class="input-container">
+                <div class="mobile-input">
+                    <span>+91</span>
+                    <input type="tel" id="mobile-input" placeholder="Enter mobile number" maxlength="10">
+                </div>
+                <button class="btn-proceed" onclick="handleLogin()">Proceed</button>
+                <div class="mt-3 small text-muted text-center">
+                    By proceeding, I accept <a href="#" class="text-success text-decoration-none">Terms & Condition</a> and <a href="#" class="text-success text-decoration-none">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Name Screen -->
+        <div id="name-screen" class="name-screen">
+            <div style="font-size: 80px; margin: 40px 0;">👋</div>
+            <h1 class="onboarding-title mt-4">Let's Go! <span>Scan With Facts</span></h1>
+            <p class="text-muted text-center">Tell us your name so we can personalize your experience.</p>
+            <div class="input-container">
+                <div class="mobile-input">
+                    <input type="text" id="username-input" placeholder="Enter your name">
+                </div>
+                <button class="btn-proceed" onclick="handleName()">Submit</button>
+            </div>
+        </div>
+
+        <!-- Allergy Selection Screen -->
+        <div id="allergy-screen" class="allergy-screen" style="display: none; height: auto; min-with: 100%;">
+            <h1 class="onboarding-title mt-4">Food <span>Allergies</span></h1>
+            <p class="text-muted text-center">Select your allergies to get better recommendations.</p>
+            <div id="allergy-grid" class="allergy-grid">
+                <!-- JS dynamic -->
+            </div>
+            <button class="btn-proceed" onclick="handleAllergies()">Continue</button>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div id="dashboard" class="dashboard">
+            <header class="header">
+                <div class="d-flex align-items-center gap-3">
+                    <div style="font-size: 24px; color: var(--accent-green);">🍋</div>
+                    <h2 class="h5 mb-0 fw-bold">FactsScan</h2>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-light rounded-pill p-2"><i class="bi bi-search"></i></button>
+                    <button class="btn btn-light rounded-pill p-2"><i class="bi bi-person"></i></button>
+                </div>
+            </header>
+
+            <!-- Hero Section -->
+            <div class="p-4 bg-light rounded-4 mb-4 position-relative overflow-hidden shadow-sm" style="background: linear-gradient(135deg, #e8f8f5 0%, #ffffff 100%);">
+                <h3 class="h6 fw-bold text-success mb-2">How Product Scores Are Calculated</h3>
+                <p class="small text-muted mb-3" style="max-width: 180px;">See how FactsScan checks food and gives it a health score.</p>
+                <button class="btn btn-success btn-sm rounded-pill px-3">Explore Article »</button>
+                <div class="position-absolute bottom-0 end-0 p-2 opacity-75" style="font-size: 60px;">🥗</div>
+            </div>
+
+            <!-- Analysis Card -->
+            <div class="product-card fade-in">
+                <div class="d-flex gap-4">
+                    <div class="flex-shrink-0" style="width: 100px; position: relative;">
+                        <img id="product-img-display" src="WhatsApp Unknown 2026-04-06 at 1.00.00 AM/WhatsApp Image 2026-04-04 at 5.18.11 PM (1).jpeg" alt="Product" class="img-fluid rounded-3">
+                        <label for="img-upload" class="position-absolute bottom-0 end-0 bg-success text-white rounded-circle d-flex align-items-center justify-content-center p-1 shadow" style="cursor: pointer; width: 32px; height: 32px;">
+                            <i class="bi bi-camera-fill"></i>
+                        </label>
+                        <input type="file" id="img-upload" hidden accept="image/*" onchange="const fr=new FileReader();fr.onload=e=>document.getElementById('product-img-display').src=e.target.result;fr.readAsDataURL(this.files[0])">
+                    </div>
+                    <div class="flex-grow-1">
+                        <h3 class="h6 fw-bold mb-1">Britannia Good Day</h3>
+                        <p class="text-muted small mb-2">Butter Cookies, 34.5g</p>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-danger">16/100</span>
+                            <span class="text-danger small fw-bold">Poor</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="grade-badge grade-e">
+                    <span class="small opacity-75">Grade</span>
+                    <span class="h5 mb-0 fw-bold">E</span>
+                </div>
+            </div>
+
+            <div class="analysis-section">
+                <div class="analysis-header">
+                    <span class="analysis-title">Nutritional Facts</span>
+                    <span class="per-100g">Per 100g</span>
+                </div>
+                <div id="analysis-list">
+                    <!-- Dynamic Metrics -->
+                </div>
+            </div>
+
+            <!-- Quick Access Grid -->
+            <div class="row g-3 mb-4">
+                <div class="col-6">
+                    <div class="p-3 bg-white border rounded-4 shadow-sm h-100 d-flex flex-column align-items-center">
+                        <div class="bg-success text-white rounded-circle p-2 mb-2"><i class="bi bi-upc-scan"></i></div>
+                        <div class="fw-bold small">Scan & Discover</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 bg-white border rounded-4 shadow-sm h-100 d-flex flex-column align-items-center">
+                        <div class="bg-warning text-white rounded-circle p-2 mb-2"><i class="bi bi-search"></i></div>
+                        <div class="fw-bold small">Search & Discover</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analysis-section">
+                <div class="analysis-header">
+                    <span class="analysis-title">Similar Products</span>
+                </div>
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="p-3 bg-white border rounded-4 shadow-sm h-100 position-relative">
+                            <span class="position-absolute top-0 end-0 mt-2 me-2 badge rounded-pill bg-success">A</span>
+                            <img src="https://via.placeholder.com/150x150?text=Oats+Cookie" class="img-fluid mb-2 rounded-2">
+                            <div class="fw-bold small text-truncate">Nutri Millets</div>
+                            <div class="text-success small fw-bold">Excellent</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 bg-white border rounded-4 shadow-sm h-100 position-relative">
+                            <span class="position-absolute top-0 end-0 mt-2 me-2 badge rounded-pill bg-success">B</span>
+                            <img src="https://via.placeholder.com/150x150?text=Jeera+Bits" class="img-fluid mb-2 rounded-2">
+                            <div class="fw-bold small text-truncate">Jeera Cookies</div>
+                            <div class="text-info small fw-bold">Good</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

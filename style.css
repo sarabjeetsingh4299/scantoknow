@@ -1,0 +1,354 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+:root {
+    --primary-yellow: #FFEA20;
+    --accent-green: #00B894;
+    --deep-green: #27AE60;
+    --status-red: #D63031;
+    --status-orange: #E67E22;
+    --text-dark: #2D3436;
+    --text-muted: #636E72;
+    --bg-light: #F9F9F9;
+    --white: #FFFFFF;
+    --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+#app {
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--white);
+    min-height: 100vh;
+    position: relative;
+    box-shadow: 0 0 40px rgba(0,0,0,0.1);
+}
+
+/* Onboarding Section */
+.onboarding-screen {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+}
+
+.hero-bg {
+    background-color: var(--primary-yellow);
+    height: 55%;
+    border-radius: 0 0 50% 50% / 0 0 20% 20%;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 40px;
+}
+
+.hero-img {
+    max-width: 85%;
+    height: auto;
+    z-index: 2;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.15));
+}
+
+.content-box {
+    flex: 1;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.onboarding-title {
+    font-weight: 800;
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.onboarding-title span {
+    color: var(--accent-green);
+}
+
+.onboarding-text {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 40px;
+    max-width: 300px;
+}
+
+.pagination-dots {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 40px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #DFE6E9;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    background: var(--accent-green);
+    width: 24px;
+    border-radius: 5px;
+}
+
+.nav-btn {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent-green);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 8px 16px rgba(0, 184, 148, 0.3);
+    transition: transform 0.2s ease, background 0.2s ease;
+    cursor: pointer;
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+}
+
+.nav-btn:active {
+    transform: scale(0.9);
+}
+
+.back-btn {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    background: white;
+    color: var(--accent-green);
+    border: 2px solid var(--accent-green);
+    box-shadow: none;
+}
+
+/* Dashboard Section */
+.dashboard {
+    padding: 20px;
+    display: none;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0 20px;
+}
+
+.product-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 24px;
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+.grade-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.grade-a { background: var(--deep-green); }
+.grade-b { background: var(--accent-green); }
+.grade-c { background: var(--primary-yellow); color: #000; }
+.grade-d { background: var(--status-orange); }
+.grade-e { background: var(--status-red); }
+
+.analysis-section {
+    margin-bottom: 24px;
+}
+
+.analysis-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.analysis-title {
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.per-100g {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.metric-item {
+    background: var(--bg-light);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.metric-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    font-size: 20px;
+}
+
+.metric-info {
+    flex: 1;
+}
+
+.metric-name {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.metric-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.metric-value {
+    text-align: right;
+}
+
+.val-text {
+    font-weight: 600;
+    font-size: 14px;
+    display: block;
+}
+
+.progress-container {
+    width: 100px;
+    height: 6px;
+    background: #E0E0E0;
+    border-radius: 3px;
+    margin-top: 5px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 3px;
+}
+
+/* Login & Name Screens */
+.login-screen, .name-screen, .allergy-screen {
+    padding: 40px 30px;
+    height: 100vh;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    background: var(--white);
+}
+
+.input-container {
+    width: 100%;
+    margin-top: 40px;
+}
+
+.mobile-input {
+    border: 1px solid #DFE6E9;
+    background: #F9F9F9;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.mobile-input input {
+    border: none;
+    background: transparent;
+    flex: 1;
+    font-size: 16px;
+    outline: none;
+}
+
+.btn-proceed {
+    width: 100%;
+    background: var(--accent-green);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    margin-top: 20px;
+}
+
+/* Allergy Grid */
+.allergy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 20px 0;
+    width: 100%;
+}
+
+.allergy-item {
+    background: #F9F9F9;
+    border: 1px solid #DFE6E9;
+    border-radius: 20px;
+    padding: 15px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.allergy-item img {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 8px;
+    object-fit: contain;
+}
+
+.allergy-item.selected {
+    background: #e8f8f5;
+    border-color: var(--accent-green);
+    box-shadow: 0 4px 12px rgba(0, 184, 148, 0.15);
+}
+
+.allergy-label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
