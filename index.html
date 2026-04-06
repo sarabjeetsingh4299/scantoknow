@@ -7,13 +7,26 @@
     <!-- Bootstrap and Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- QR Scanner Library -->
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
     <!-- Custom Style -->
     <link rel="stylesheet" href="style.css">
+    <style>
+        .screen { display: none; }
+        .active-screen { display: flex; flex-direction: column; }
+        #scanner-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+        }
+    </style>
 </head>
 <body>
     <div id="app">
-        <!-- Onboarding Screen -->
-        <div id="onboarding-screen" class="onboarding-screen">
+        <!-- 1. Onboarding Screen -->
+        <div id="onboarding-screen" class="onboarding-screen screen active-screen">
             <div class="hero-bg">
                 <img src="" alt="Hero Image" class="hero-img fade-in">
             </div>
@@ -36,8 +49,8 @@
             </div>
         </div>
 
-        <!-- Login Screen (Mobile) -->
-        <div id="login-screen" class="login-screen">
+        <!-- 2. Login Screen (Mobile) -->
+        <div id="login-screen" class="login-screen screen">
             <div style="font-size: 80px; margin: 40px 0;">📱</div>
             <h1 class="onboarding-title mt-4">Let's Get <span>Started!</span></h1>
             <p class="text-muted text-center mb-4">Enter your mobile number to begin.</p>
@@ -53,8 +66,8 @@
             </div>
         </div>
 
-        <!-- Name Screen -->
-        <div id="name-screen" class="name-screen">
+        <!-- 3. Name Screen -->
+        <div id="name-screen" class="name-screen screen">
             <div style="font-size: 80px; margin: 40px 0;">👋</div>
             <h1 class="onboarding-title mt-4">Let's Go! <span>Scan With Facts</span></h1>
             <p class="text-muted text-center">Tell us your name so we can personalize your experience.</p>
@@ -66,25 +79,23 @@
             </div>
         </div>
 
-        <!-- Allergy Selection Screen -->
-        <div id="allergy-screen" class="allergy-screen" style="display: none; height: auto; min-with: 100%;">
+        <!-- 4. Allergy Selection Screen -->
+        <div id="allergy-screen" class="allergy-screen screen">
             <h1 class="onboarding-title mt-4">Food <span>Allergies</span></h1>
             <p class="text-muted text-center">Select your allergies to get better recommendations.</p>
-            <div id="allergy-grid" class="allergy-grid">
-                <!-- JS dynamic -->
-            </div>
+            <div id="allergy-grid" class="allergy-grid"></div>
             <button class="btn-proceed" onclick="handleAllergies()">Continue</button>
         </div>
 
-        <!-- Dashboard Screen -->
-        <div id="dashboard" class="dashboard">
+        <!-- 5. Dashboard Screen -->
+        <div id="dashboard" class="dashboard screen">
             <header class="header">
                 <div class="d-flex align-items-center gap-3">
                     <div style="font-size: 24px; color: var(--accent-green);">🍋</div>
                     <h2 class="h5 mb-0 fw-bold">FactsScan</h2>
                 </div>
                 <div class="d-flex gap-2">
-                    <button class="btn btn-light rounded-pill p-2"><i class="bi bi-search"></i></button>
+                    <button class="btn btn-light rounded-pill p-2" onclick="startScanner()"><i class="bi bi-search"></i></button>
                     <button class="btn btn-light rounded-pill p-2"><i class="bi bi-person"></i></button>
                 </div>
             </header>
@@ -101,25 +112,34 @@
             <div class="product-card fade-in">
                 <div class="d-flex gap-4">
                     <div class="flex-shrink-0" style="width: 100px; position: relative;">
-                        <img id="product-img-display" src="WhatsApp Unknown 2026-04-06 at 1.00.00 AM/WhatsApp Image 2026-04-04 at 5.18.11 PM (1).jpeg" alt="Product" class="img-fluid rounded-3">
+                        <img id="product-img-display" src="" alt="Product" class="img-fluid rounded-3">
                         <label for="img-upload" class="position-absolute bottom-0 end-0 bg-success text-white rounded-circle d-flex align-items-center justify-content-center p-1 shadow" style="cursor: pointer; width: 32px; height: 32px;">
                             <i class="bi bi-camera-fill"></i>
                         </label>
                         <input type="file" id="img-upload" hidden accept="image/*" onchange="const fr=new FileReader();fr.onload=e=>document.getElementById('product-img-display').src=e.target.result;fr.readAsDataURL(this.files[0])">
                     </div>
                     <div class="flex-grow-1">
-                        <h3 class="h6 fw-bold mb-1">Britannia Good Day</h3>
-                        <p class="text-muted small mb-2">Butter Cookies, 34.5g</p>
+                        <h3 class="h6 fw-bold mb-1" id="product-name">Product Name</h3>
+                        <p class="text-muted small mb-2" id="product-brand">Brand, Weight</p>
                         <div class="d-flex align-items-center gap-2">
-                            <span class="badge bg-danger">16/100</span>
-                            <span class="text-danger small fw-bold">Poor</span>
+                            <span class="badge bg-danger" id="product-score">0/100</span>
+                            <span class="text-danger small fw-bold" id="product-status">Poor</span>
                         </div>
                     </div>
                 </div>
-                <div class="grade-badge grade-e">
+                <div class="grade-badge">
                     <span class="small opacity-75">Grade</span>
-                    <span class="h5 mb-0 fw-bold">E</span>
+                    <span class="h5 mb-0 fw-bold" id="product-grade-text">-</span>
                 </div>
+            </div>
+
+            <!-- Ingredients Toggle -->
+            <div class="p-3 bg-light rounded-4 mb-3 d-flex justify-content-between align-items-center shadow-sm" onclick="toggleIngredients()" style="cursor: pointer;">
+                <span class="small fw-bold text-success"><i class="bi bi-info-circle me-2"></i>Ingredients & Nutrients Info</span>
+                <i class="bi bi-chevron-right small text-muted"></i>
+            </div>
+            <div id="ingredients-content" class="p-3 border rounded-4 mb-3 d-none small">
+                <strong>Ingredients:</strong> <span id="ingredients-text">...</span>
             </div>
 
             <div class="analysis-section">
@@ -127,49 +147,20 @@
                     <span class="analysis-title">Nutritional Facts</span>
                     <span class="per-100g">Per 100g</span>
                 </div>
-                <div id="analysis-list">
-                    <!-- Dynamic Metrics -->
-                </div>
-            </div>
-
-            <!-- Quick Access Grid -->
-            <div class="row g-3 mb-4">
-                <div class="col-6">
-                    <div class="p-3 bg-white border rounded-4 shadow-sm h-100 d-flex flex-column align-items-center">
-                        <div class="bg-success text-white rounded-circle p-2 mb-2"><i class="bi bi-upc-scan"></i></div>
-                        <div class="fw-bold small">Scan & Discover</div>
-                    </div>
-                </div>
-                <div class="col-6">
-                    <div class="p-3 bg-white border rounded-4 shadow-sm h-100 d-flex flex-column align-items-center">
-                        <div class="bg-warning text-white rounded-circle p-2 mb-2"><i class="bi bi-search"></i></div>
-                        <div class="fw-bold small">Search & Discover</div>
-                    </div>
-                </div>
+                <div id="analysis-list"></div>
             </div>
 
             <div class="analysis-section">
-                <div class="analysis-header">
-                    <span class="analysis-title">Similar Products</span>
-                </div>
-                <div class="row g-3">
-                    <div class="col-6">
-                        <div class="p-3 bg-white border rounded-4 shadow-sm h-100 position-relative">
-                            <span class="position-absolute top-0 end-0 mt-2 me-2 badge rounded-pill bg-success">A</span>
-                            <img src="https://via.placeholder.com/150x150?text=Oats+Cookie" class="img-fluid mb-2 rounded-2">
-                            <div class="fw-bold small text-truncate">Nutri Millets</div>
-                            <div class="text-success small fw-bold">Excellent</div>
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="p-3 bg-white border rounded-4 shadow-sm h-100 position-relative">
-                            <span class="position-absolute top-0 end-0 mt-2 me-2 badge rounded-pill bg-success">B</span>
-                            <img src="https://via.placeholder.com/150x150?text=Jeera+Bits" class="img-fluid mb-2 rounded-2">
-                            <div class="fw-bold small text-truncate">Jeera Cookies</div>
-                            <div class="text-info small fw-bold">Good</div>
-                        </div>
-                    </div>
-                </div>
+                <div class="analysis-header"><span class="analysis-title">Recommended Alternatives</span></div>
+                <div class="row g-3" id="alternatives-list"></div>
+            </div>
+        </div>
+
+        <!-- Scanner Modal -->
+        <div id="scanner-modal">
+            <div class="d-flex flex-column align-items-center justify-content-center h-100 p-3">
+                <div id="reader" style="width: 100%; border-radius: 20px; overflow: hidden;"></div>
+                <button class="btn btn-danger mt-4 rounded-pill px-5" onclick="stopScanner()">Close Scanner</button>
             </div>
         </div>
     </div>
